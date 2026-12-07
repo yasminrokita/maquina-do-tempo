@@ -1,704 +1,400 @@
-// PERSONALIDADES
+// MÁQUINA DO TEMPO — JavaScript
+// Este arquivo deve ficar dentro da pasta "js".
 
 const personalidades = [
-    {
-        nome: "Hipócrates",
-        ingles: "Hippocrates",
-        epoca: "Antiguidade",
-        area: "Medicina",
-        data: "460 a.C. – 370 a.C.",
-        emoji: "🩺",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Hippocrates.jpg",
-        resumo: "Conhecido como um dos nomes mais importantes da medicina, defendia que as doenças tinham causas naturais.",
-        resumoEN: "Known as one of the most important figures in medicine, he believed diseases had natural causes.",
-        bio: "Hipócrates foi um médico da Grécia Antiga, considerado uma das figuras mais importantes da história da medicina. Ele defendia que as doenças deveriam ser compreendidas por meio da observação e da investigação, e não apenas por explicações sobrenaturais. Seus estudos ajudaram a desenvolver a medicina como uma área de conhecimento. Também é associado ao famoso Juramento de Hipócrates, relacionado à ética médica.",
-        bioEN: "Hippocrates was a physician from Ancient Greece, considered one of the most important figures in the history of medicine. He believed diseases should be understood through observation and investigation rather than supernatural explanations. His ideas helped develop medicine as a field of knowledge. He is also associated with the Hippocratic Oath, related to medical ethics."
-    },
-    {
-        nome: "Arquimedes",
-        ingles: "Archimedes",
-        epoca: "Antiguidade",
-        area: "Matemática e Engenharia",
-        data: "287 a.C. – 212 a.C.",
-        emoji: "📐",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Archimedes.jpg",
-        resumo: "Um inventor e matemático que usava a criatividade e o raciocínio para resolver problemas.",
-        resumoEN: "An inventor and mathematician who used creativity and reasoning to solve problems.",
-        bio: "Arquimedes foi um matemático, físico e inventor da Grécia Antiga. Ele contribuiu para a matemática, a física e a engenharia, sendo conhecido por seus estudos sobre alavancas, equilíbrio e empuxo. Uma de suas descobertas mais conhecidas é o princípio de Arquimedes, que explica o comportamento dos corpos quando estão mergulhados em líquidos. Suas ideias influenciaram diversas áreas da ciência.",
-        bioEN: "Archimedes was a mathematician, physicist and inventor from Ancient Greece. He contributed to mathematics, physics and engineering, becoming known for his studies on levers, balance and buoyancy. One of his most famous discoveries is the Archimedes' principle, which explains how objects behave when immersed in liquids. His ideas influenced many areas of science."
-    },
-    {
-        nome: "Hildegarda de Bingen",
-        ingles: "Hildegard of Bingen",
-        epoca: "Idade Média",
-        area: "Ciência, Música e Cultura",
-        data: "1098 – 1179",
-        emoji: "🌿",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Hildegard_von_Bingen.jpg",
-        resumo: "Uma mulher que explorou diferentes áreas do conhecimento, como música, natureza, medicina e escrita.",
-        resumoEN: "A woman who explored different areas of knowledge, including music, nature, medicine and writing.",
-        bio: "Hildegarda de Bingen foi uma religiosa, escritora, compositora e estudiosa alemã da Idade Média. Produziu trabalhos sobre natureza, saúde, música e espiritualidade. Também escreveu livros e compôs músicas religiosas. Sua atuação demonstra como o conhecimento podia reunir diferentes áreas e como as mulheres também contribuíram para a história intelectual, mesmo enfrentando limitações na sociedade da época.",
-        bioEN: "Hildegard of Bingen was a German religious leader, writer, composer and scholar from the Middle Ages. She produced works about nature, health, music and spirituality. She also wrote books and composed religious music. Her work shows how knowledge could connect different fields and how women contributed to intellectual history despite the limitations of society at the time."
-    },
-    {
-        nome: "Gutenberg",
-        ingles: "Johannes Gutenberg",
-        epoca: "Idade Média",
-        area: "Tecnologia",
-        data: "c. 1400 – 1468",
-        emoji: "📚",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Gutenberg.jpg",
-        resumo: "Contribuiu para transformar a maneira como os livros eram produzidos e como o conhecimento circulava.",
-        resumoEN: "He helped transform the way books were produced and knowledge was shared.",
-        bio: "Johannes Gutenberg foi um inventor alemão responsável pelo desenvolvimento da prensa de tipos móveis na Europa, no século XV. Essa tecnologia permitiu produzir livros em maior quantidade e com mais rapidez do que a cópia manual. Sua invenção facilitou a circulação de informações, ampliou o acesso à leitura e contribuiu para transformações culturais e educacionais na sociedade.",
-        bioEN: "Johannes Gutenberg was a German inventor responsible for developing the movable-type printing press in Europe during the 15th century. This technology made it possible to produce books in greater quantities and faster than copying them by hand. His invention helped information circulate, expanded access to reading and contributed to cultural and educational changes."
-    },
-    {
-        nome: "Ada Lovelace",
-        ingles: "Ada Lovelace",
-        epoca: "Revolução Industrial",
-        area: "Computação",
-        data: "1815 – 1852",
-        emoji: "💻",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg",
-        resumo: "Uma matemática que imaginou possibilidades para máquinas muito além de simples cálculos.",
-        resumoEN: "A mathematician who imagined machines doing much more than simple calculations.",
-        bio: "Ada Lovelace foi uma matemática inglesa que estudou as possibilidades da máquina analítica de Charles Babbage. Ela elaborou um algoritmo que é frequentemente reconhecido como um dos primeiros destinados a ser executados por uma máquina. Ada percebeu que essas máquinas poderiam trabalhar com informações além dos números, antecipando ideias importantes para o desenvolvimento da computação. Por isso, é considerada uma pioneira da programação.",
-        bioEN: "Ada Lovelace was an English mathematician who studied the possibilities of Charles Babbage's Analytical Engine. She developed an algorithm often recognized as one of the first intended to be carried out by a machine. Ada understood that these machines could work with information beyond numbers, anticipating important ideas for the development of computing. She is considered a pioneer of programming."
-    },
-    {
-        nome: "Michael Faraday",
-        ingles: "Michael Faraday",
-        epoca: "Revolução Industrial",
-        area: "Física e Eletricidade",
-        data: "1791 – 1867",
-        emoji: "⚡",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Faraday.jpg",
-        resumo: "Um cientista curioso que realizou importantes descobertas sobre eletricidade e magnetismo.",
-        resumoEN: "A curious scientist who made important discoveries about electricity and magnetism.",
-        bio: "Michael Faraday foi um cientista inglês que contribuiu significativamente para o estudo do eletromagnetismo e da eletroquímica. Uma de suas descobertas mais importantes foi a indução eletromagnética, fundamental para o funcionamento de geradores elétricos. Mesmo tendo tido uma educação formal limitada, tornou-se um dos cientistas mais importantes de sua época por meio de estudos e experimentos.",
-        bioEN: "Michael Faraday was an English scientist who made important contributions to electromagnetism and electrochemistry. One of his most important discoveries was electromagnetic induction, which is essential to the operation of electric generators. Despite having limited formal education, he became one of the most important scientists of his time through research and experiments."
-    },
-    {
-        nome: "Nelson Mandela",
-        ingles: "Nelson Mandela",
-        epoca: "Século XX",
-        area: "Direitos Humanos",
-        data: "1918 – 2013",
-        emoji: "✊",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela.jpg",
-        resumo: "Um líder que lutou contra o racismo e pela igualdade, justiça e liberdade.",
-        resumoEN: "A leader who fought against racism and for equality, justice and freedom.",
-        bio: "Nelson Mandela foi um líder sul-africano que lutou contra o apartheid, sistema de segregação racial que existia na África do Sul. Por sua atuação política, passou 27 anos preso. Após ser libertado, participou das negociações que ajudaram a encerrar o apartheid e, em 1994, tornou-se o primeiro presidente negro eleito democraticamente no país. Recebeu o Prêmio Nobel da Paz em 1993 e tornou-se uma referência mundial na luta pelos direitos humanos.",
-        bioEN: "Nelson Mandela was a South African leader who fought against apartheid, a system of racial segregation in South Africa. Because of his political activities, he spent 27 years in prison. After his release, he took part in negotiations that helped end apartheid and, in 1994, became the first Black president democratically elected in the country. He received the Nobel Peace Prize in 1993 and became a worldwide symbol of human rights."
-    },
-    {
-        nome: "Albert Einstein",
-        ingles: "Albert Einstein",
-        epoca: "Século XX",
-        area: "Física",
-        data: "1879 – 1955",
-        emoji: "🧠",
-        imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Einstein_1921_by_F_Schmutzer.jpg",
-        resumo: "Um cientista que revolucionou a física e ficou conhecido por suas ideias sobre espaço, tempo e energia.",
-        resumoEN: "A scientist who revolutionized physics with his ideas about space, time and energy.",
-        bio: "Albert Einstein foi um físico alemão que desenvolveu a teoria da relatividade, uma das ideias mais importantes da física moderna. Sua famosa equação E = mc² mostrou a relação entre massa e energia. Em 1921, recebeu o Prêmio Nobel de Física por sua explicação do efeito fotoelétrico. Seus estudos transformaram a compreensão científica sobre o universo e continuam influenciando a ciência até hoje.",
-        bioEN: "Albert Einstein was a German physicist who developed the theory of relativity, one of the most important ideas in modern physics. His famous equation E = mc² showed the relationship between mass and energy. In 1921, he received the Nobel Prize in Physics for his explanation of the photoelectric effect. His studies transformed scientific understanding of the universe and continue to influence science today."
-    }
+  {
+    nome: "Hipócrates", en: "Hippocrates", epoca: "Antiguidade", epocaEn: "Ancient History",
+    area: "Medicina", areaEn: "Medicine", data: "c. 460–370 a.C.", dataEn: "c. 460–370 BC", emoji: "🩺",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Hippocrates%20Wellcome%20L0046422.jpg",
+    resumo: "Conhecido como um dos nomes mais importantes da medicina, defendia que as doenças tinham causas naturais.",
+    resumoEn: "One of the most important figures in medicine, he argued that diseases had natural causes.",
+    bio: "Hipócrates foi um médico da Grécia Antiga, frequentemente chamado de pai da medicina. Defendia que as doenças deveriam ser compreendidas por meio da observação e da investigação, e não apenas por explicações sobrenaturais. A tradição hipocrática valorizou a ética médica e influenciou a prática da medicina por muitos séculos.",
+    bioEn: "Hippocrates was an Ancient Greek physician, often called the father of medicine. He argued that illnesses should be understood through observation and investigation rather than supernatural explanations. The Hippocratic tradition valued medical ethics and influenced medical practice for centuries."
+  },
+  {
+    nome: "Arquimedes", en: "Archimedes", epoca: "Antiguidade", epocaEn: "Ancient History",
+    area: "Matemática e Engenharia", areaEn: "Mathematics and Engineering", data: "c. 287–212 a.C.", dataEn: "c. 287–212 BC", emoji: "📐",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Domenico-Fetti-Archimedes-1620.jpg",
+    resumo: "Matemático e inventor que usava a criatividade e o raciocínio para resolver problemas.",
+    resumoEn: "A mathematician and inventor who used creativity and reasoning to solve problems.",
+    bio: "Arquimedes foi um matemático, físico e inventor da Grécia Antiga. Contribuiu para a geometria, a mecânica e a engenharia. É conhecido por estudos sobre alavancas, equilíbrio e empuxo, princípio relacionado ao comportamento dos corpos em líquidos. Suas descobertas influenciaram diversas áreas da ciência.",
+    bioEn: "Archimedes was an Ancient Greek mathematician, physicist and inventor. He contributed to geometry, mechanics and engineering. He is known for his studies of levers, balance and buoyancy. His discoveries influenced many areas of science."
+  },
+  {
+    nome: "Hildegarda de Bingen", en: "Hildegard of Bingen", epoca: "Idade Média", epocaEn: "Middle Ages",
+    area: "Ciência, Música e Cultura", areaEn: "Science, Music and Culture", data: "1098–1179", dataEn: "1098–1179", emoji: "🌿",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Hildegard%20von%20Bingen.jpg",
+    resumo: "Mulher que explorou diferentes áreas do conhecimento, como música, natureza, medicina e escrita.",
+    resumoEn: "A woman who explored many fields, including music, nature, medicine and writing.",
+    bio: "Hildegarda de Bingen foi uma abadessa, escritora, compositora e estudiosa alemã. Produziu textos sobre natureza, saúde e espiritualidade, compôs músicas e registrou suas ideias em obras ilustradas. Sua trajetória mostra a participação de mulheres na produção intelectual medieval e a conexão entre diferentes áreas do conhecimento.",
+    bioEn: "Hildegard of Bingen was a German abbess, writer, composer and scholar. She wrote about nature, health and spirituality, composed music and recorded her ideas in illustrated works. Her life shows women's participation in medieval intellectual culture and the connections between different fields of knowledge."
+  },
+  {
+    nome: "Johannes Gutenberg", en: "Johannes Gutenberg", epoca: "Idade Média", epocaEn: "Middle Ages",
+    area: "Tecnologia e Impressão", areaEn: "Technology and Printing", data: "c. 1400–1468", dataEn: "c. 1400–1468", emoji: "📚",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Anonymous%20portrait%20of%20Johannes%20Gutenberg%20dated%201440%2C%20Gutenberg%20Museum.JPG",
+    resumo: "Contribuiu para transformar a produção de livros e a circulação do conhecimento.",
+    resumoEn: "He helped transform book production and the spread of knowledge.",
+    bio: "Johannes Gutenberg foi um inventor e gráfico alemão associado à difusão da prensa de tipos móveis na Europa, no século XV. A técnica permitiu produzir livros em maior quantidade e com mais rapidez do que a cópia manual. Isso favoreceu a circulação de textos, ideias e conhecimentos.",
+    bioEn: "Johannes Gutenberg was a German inventor and printer associated with the spread of movable-type printing in Europe in the 15th century. This method made it possible to produce books faster and in greater quantities than copying by hand, helping ideas and knowledge circulate."
+  },
+  {
+    nome: "Ada Lovelace", en: "Ada Lovelace", epoca: "Revolução Industrial", epocaEn: "Industrial Revolution",
+    area: "Computação", areaEn: "Computing", data: "1815–1852", dataEn: "1815–1852", emoji: "💻",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Ada%20Lovelace%20portrait%20circa%201840.jpg",
+    resumo: "Matemática que imaginou possibilidades para máquinas muito além de simples cálculos.",
+    resumoEn: "A mathematician who imagined machines doing far more than simple calculations.",
+    bio: "Ada Lovelace foi uma matemática britânica que estudou a máquina analítica projetada por Charles Babbage. Em suas anotações, descreveu um método para calcular números de Bernoulli, frequentemente considerado um dos primeiros algoritmos destinados a uma máquina. Também percebeu que máquinas poderiam manipular símbolos e não apenas números, antecipando ideias da computação.",
+    bioEn: "Ada Lovelace was a British mathematician who studied Charles Babbage's Analytical Engine. In her notes, she described a method for calculating Bernoulli numbers, often considered one of the first algorithms intended for a machine. She also understood that machines could manipulate symbols, not just numbers, anticipating ideas in computing."
+  },
+  {
+    nome: "Michael Faraday", en: "Michael Faraday", epoca: "Revolução Industrial", epocaEn: "Industrial Revolution",
+    area: "Física e Eletricidade", areaEn: "Physics and Electricity", data: "1791–1867", dataEn: "1791–1867", emoji: "⚡",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Michael%20Faraday%20%281791-1867%29%20Wellcome%20M0011250.jpg",
+    resumo: "Cientista que realizou importantes descobertas sobre eletricidade e magnetismo.",
+    resumoEn: "A scientist who made important discoveries about electricity and magnetism.",
+    bio: "Michael Faraday foi um físico e químico britânico. Suas pesquisas sobre eletromagnetismo levaram à descoberta da indução eletromagnética, princípio fundamental para geradores elétricos. Também contribuiu para a eletroquímica e ficou conhecido por seus experimentos e pela divulgação científica.",
+    bioEn: "Michael Faraday was a British physicist and chemist. His research on electromagnetism led to the discovery of electromagnetic induction, a key principle behind electric generators. He also contributed to electrochemistry and became known for his experiments and science communication."
+  },
+  {
+    nome: "Nelson Mandela", en: "Nelson Mandela", epoca: "Século XX", epocaEn: "20th Century",
+    area: "Direitos Humanos", areaEn: "Human Rights", data: "1918–2013", dataEn: "1918–2013", emoji: "✊",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Nelson%20Mandela%201994.jpg",
+    resumo: "Líder que lutou contra o racismo e pela igualdade, justiça e liberdade.",
+    resumoEn: "A leader who fought racism and stood for equality, justice and freedom.",
+    bio: "Nelson Mandela foi um advogado e líder sul-africano que combateu o apartheid, sistema de segregação racial da África do Sul. Passou 27 anos preso e, após sua libertação, participou das negociações que encerraram o regime. Em 1994, tornou-se o primeiro presidente negro do país eleito em uma eleição democrática inclusiva e tornou-se referência mundial na defesa dos direitos humanos.",
+    bioEn: "Nelson Mandela was a South African lawyer and leader who fought apartheid, the country's system of racial segregation. He spent 27 years in prison and, after his release, took part in negotiations that ended the regime. In 1994, he became South Africa's first Black president elected in an inclusive democratic election and a global symbol of human rights."
+  },
+  {
+    nome: "Albert Einstein", en: "Albert Einstein", epoca: "Século XX", epocaEn: "20th Century",
+    area: "Física", areaEn: "Physics", data: "1879–1955", dataEn: "1879–1955", emoji: "🧠",
+    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Einstein%20Head.jpg",
+    resumo: "Cientista que revolucionou a física com suas ideias sobre espaço, tempo e energia.",
+    resumoEn: "A scientist who revolutionized physics with ideas about space, time and energy.",
+    bio: "Albert Einstein foi um físico teórico nascido na Alemanha. Desenvolveu a teoria da relatividade especial e, depois, a teoria da relatividade geral, que transformaram a compreensão do espaço, do tempo e da gravidade. Recebeu o Prêmio Nobel de Física de 1921 por sua explicação do efeito fotoelétrico.",
+    bioEn: "Albert Einstein was a German-born theoretical physicist. He developed the special theory of relativity and later the general theory of relativity, transforming our understanding of space, time and gravity. He received the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect."
+  }
 ];
 
+let ingles = false;
 
-// ELEMENTOS
+const $ = (id) => document.getElementById(id);
+const cards = $('cards');
+const busca = $('busca');
+const filtro = $('filtroEpoca');
+const quizConteudo = $('quizConteudo');
 
-const cards = document.getElementById("cards");
-const busca = document.getElementById("busca");
-const filtroEpoca = document.getElementById("filtroEpoca");
-const mensagemVazia = document.getElementById("mensagemVazia");
-const quizConteudo = document.getElementById("quizConteudo");
+function criarCards(lista = personalidades) {
+  cards.innerHTML = '';
 
-let idiomaAtual = "pt";
+  lista.forEach((p) => {
+    const card = document.createElement('article');
+    card.className = 'card bg-white rounded-2xl p-5 shadow-md border border-[#E8D9DF]';
 
+    const imagem = document.createElement('img');
+    imagem.className = 'foto';
+    imagem.src = p.foto;
+    imagem.alt = ingles ? p.en : p.nome;
+    imagem.loading = 'lazy';
 
-// TRADUÇÃO
+    imagem.onerror = () => {
+      imagem.onerror = null;
+      imagem.src = 'https://placehold.co/600x420/F3E2E7/713B50?text=' + encodeURIComponent(ingles ? 'Image unavailable' : 'Imagem indisponível');
+      imagem.style.objectFit = 'contain';
+    };
 
-function atualizarIdioma() {
+    const titulo = document.createElement('h3');
+    titulo.className = 'text-xl font-bold mb-2 text-[#713B50]';
+    titulo.textContent = ingles ? p.en : p.nome;
 
-    document.querySelectorAll("[data-pt]").forEach(elemento => {
-        elemento.textContent = elemento.dataset[idiomaAtual];
-    });
+    const periodo = document.createElement('p');
+    periodo.className = 'text-sm text-[#8D5369] font-semibold mb-2';
+    periodo.textContent = `${ingles ? p.epocaEn : p.epoca} • ${ingles ? p.dataEn : p.data}`;
 
-    busca.placeholder = idiomaAtual === "pt"
-        ? "🔎 Pesquise por nome, área ou assunto..."
-        : "🔎 Search by name, area or subject...";
+    const area = document.createElement('p');
+    area.className = 'text-sm text-[#655563] font-semibold mb-3';
+    area.textContent = ingles ? p.areaEn : p.area;
 
-    document.getElementById("idioma").textContent =
-        idiomaAtual === "pt" ? "English" : "Português";
+    const resumo = document.createElement('p');
+    resumo.className = 'text-[#655563] leading-relaxed mb-5';
+    resumo.textContent = ingles ? p.resumoEn : p.resumo;
 
-    document.documentElement.lang =
-        idiomaAtual === "pt" ? "pt-BR" : "en";
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'botao saiba rounded-xl px-4 py-3';
+    botao.textContent = ingles ? 'Learn more' : 'Saiba mais';
+    botao.addEventListener('click', () => abrirModal(p));
 
-    criarCards(personalidades);
-    iniciarQuiz();
+    card.append(imagem, titulo, periodo, area, resumo, botao);
+    cards.appendChild(card);
+  });
+
+  $('mensagemVazia').classList.toggle('hidden', lista.length > 0);
 }
-
-document.getElementById("idioma").addEventListener("click", () => {
-
-    idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
-
-    atualizarIdioma();
-
-});
-
-
-// CARDS
-
-function criarCards(lista) {
-
-    cards.innerHTML = "";
-
-    lista.forEach(personagem => {
-
-        const card = document.createElement("div");
-
-        card.className = "card bg-white rounded-2xl p-6 shadow-md border border-[#E8D9DF]";
-
-        const nome = idiomaAtual === "pt"
-            ? personagem.nome
-            : personagem.ingles;
-
-        const resumo = idiomaAtual === "pt"
-            ? personagem.resumo
-            : personagem.resumoEN;
-
-        card.innerHTML = `
-
-            <img
-                src="${personagem.imagem}"
-                alt="${nome}"
-                class="imagem-pessoa"
-                loading="lazy"
-                onerror="this.style.display='none'">
-
-            <h3 class="text-xl font-bold mb-2 text-[#713B50]">
-                ${nome}
-            </h3>
-
-            <p class="text-sm text-[#8D5369] font-semibold mb-2">
-                ${personagem.data}
-            </p>
-
-            <p class="text-sm text-[#8D5369] font-semibold mb-3">
-                ${personagem.epoca} • ${personagem.area}
-            </p>
-
-            <p class="text-[#655563] leading-relaxed mb-5">
-                ${resumo}
-            </p>
-
-            <button
-                class="botao botao-saiba"
-                onclick="abrirModal('${personagem.nome}')">
-
-                ${idiomaAtual === "pt" ? "Saiba mais" : "Learn more"}
-
-            </button>
-
-        `;
-
-        cards.appendChild(card);
-
-    });
-
-    mensagemVazia.classList.toggle("hidden", lista.length !== 0);
-
-}
-
-
-// BUSCA E FILTRO
 
 function filtrar() {
+  const termo = busca.value.trim().toLocaleLowerCase();
+  const epocaSelecionada = filtro.value;
 
-    const texto = busca.value.toLowerCase();
-    const epocaSelecionada = filtroEpoca.value;
+  const lista = personalidades.filter((p) => {
+    const conteudo = [
+      p.nome, p.en, p.area, p.areaEn,
+      p.resumo, p.resumoEn, p.bio, p.bioEn
+    ].join(' ').toLocaleLowerCase();
 
-    const listaFiltrada = personalidades.filter(personagem => {
+    return conteudo.includes(termo) &&
+      (!epocaSelecionada || p.epoca === epocaSelecionada);
+  });
 
-        const combinaTexto =
-            personagem.nome.toLowerCase().includes(texto) ||
-            personagem.ingles.toLowerCase().includes(texto) ||
-            personagem.area.toLowerCase().includes(texto) ||
-            personagem.resumo.toLowerCase().includes(texto) ||
-            personagem.resumoEN.toLowerCase().includes(texto);
-
-        const combinaEpoca =
-            epocaSelecionada === "" ||
-            personagem.epoca === epocaSelecionada;
-
-        return combinaTexto && combinaEpoca;
-
-    });
-
-    criarCards(listaFiltrada);
-
+  criarCards(lista);
 }
 
-busca.addEventListener("input", filtrar);
-filtroEpoca.addEventListener("change", filtrar);
+busca.addEventListener('input', filtrar);
+filtro.addEventListener('change', filtrar);
 
+let pessoaNoModal = null;
 
-// MODAL
+function abrirModal(p) {
+  pessoaNoModal = p;
 
-function abrirModal(nome) {
+  $('modalEpoca').textContent =
+    `${ingles ? p.epocaEn : p.epoca} • ${ingles ? p.dataEn : p.data} • ${ingles ? p.areaEn : p.area}`;
 
-    const personagem = personalidades.find(p => p.nome === nome);
+  $('modalNome').textContent = `${p.emoji} ${ingles ? p.en : p.nome}`;
 
-    if (!personagem) return;
+  $('modalFoto').onerror = () => {
+    $('modalFoto').onerror = null;
+    $('modalFoto').src = 'https://placehold.co/600x420/F3E2E7/713B50?text=' +
+      encodeURIComponent(ingles ? 'Image unavailable' : 'Imagem indisponível');
+    $('modalFoto').style.objectFit = 'contain';
+  };
 
-    document.getElementById("modalEpoca").textContent =
-        personagem.data + " • " + personagem.epoca + " • " + personagem.area;
+  $('modalFoto').style.objectFit = 'cover';
+  $('modalFoto').src = p.foto;
+  $('modalFoto').alt = ingles ? p.en : p.nome;
+  $('modalBio').textContent = ingles ? p.bioEn : p.bio;
 
-    document.getElementById("modalNome").textContent =
-        personagem.emoji + " " +
-        (idiomaAtual === "pt" ? personagem.nome : personagem.ingles);
-
-    document.getElementById("modalImagem").src =
-        personagem.imagem;
-
-    document.getElementById("modalImagem").alt =
-        personagem.nome;
-
-    document.getElementById("modalBio").textContent =
-        idiomaAtual === "pt" ? personagem.bio : personagem.bioEN;
-
-    document.getElementById("modal").classList.remove("hidden");
-
+  $('modal').classList.remove('hidden');
 }
 
 function fecharModal() {
-    document.getElementById("modal").classList.add("hidden");
+  $('modal').classList.add('hidden');
 }
 
-document.getElementById("fecharModal").addEventListener("click", fecharModal);
+$('fecharModal').addEventListener('click', fecharModal);
 
-document.getElementById("modal").addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        fecharModal();
-    }
-
+$('modal').addEventListener('click', (event) => {
+  if (event.target === $('modal')) fecharModal();
 });
 
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        fecharModal();
-    }
-
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') fecharModal();
 });
-
-
-// QUIZ
 
 const perguntas = [
-
-    {
-        pergunta: {
-            pt: "1. Quando aparece um problema difícil, o que você costuma fazer?",
-            en: "1. When a difficult problem appears, what do you usually do?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Tento entender o problema observando todos os detalhes.", en: "I try to understand the problem by observing every detail." },
-                pontos: { "Hipócrates": 2, "Michael Faraday": 1 }
-            },
-            {
-                texto: { pt: "Procuro uma solução lógica e faço cálculos se necessário.", en: "I look for a logical solution and calculate if necessary." },
-                pontos: { "Arquimedes": 2, "Albert Einstein": 1 }
-            },
-            {
-                texto: { pt: "Imagino possibilidades diferentes e penso em como criar algo.", en: "I imagine different possibilities and think about creating something." },
-                pontos: { "Ada Lovelace": 2, "Gutenberg": 1 }
-            },
-            {
-                texto: { pt: "Penso em como esse problema afeta outras pessoas.", en: "I think about how this problem affects other people." },
-                pontos: { "Nelson Mandela": 2, "Hildegarda de Bingen": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "2. Qual atividade você mais gostaria de fazer?",
-            en: "2. Which activity would you most like to do?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Descobrir como o corpo humano e a natureza funcionam.", en: "Discover how the human body and nature work." },
-                pontos: { "Hipócrates": 2, "Hildegarda de Bingen": 1 }
-            },
-            {
-                texto: { pt: "Construir, inventar ou testar alguma coisa.", en: "Build, invent or test something." },
-                pontos: { "Arquimedes": 2, "Michael Faraday": 1 }
-            },
-            {
-                texto: { pt: "Criar um programa, projeto ou ideia tecnológica.", en: "Create a program, project or technological idea." },
-                pontos: { "Ada Lovelace": 2, "Gutenberg": 1 }
-            },
-            {
-                texto: { pt: "Participar de uma ação que ajude a sociedade.", en: "Take part in an activity that helps society." },
-                pontos: { "Nelson Mandela": 2, "Hildegarda de Bingen": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "3. Qual dessas características mais combina com você?",
-            en: "3. Which of these characteristics describes you best?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Sou observador(a) e gosto de compreender as coisas.", en: "I am observant and like understanding things." },
-                pontos: { "Hipócrates": 2, "Albert Einstein": 1 }
-            },
-            {
-                texto: { pt: "Sou criativo(a) e gosto de inventar.", en: "I am creative and like inventing." },
-                pontos: { "Arquimedes": 1, "Ada Lovelace": 2 }
-            },
-            {
-                texto: { pt: "Sou curioso(a) e gosto de experimentar.", en: "I am curious and like experimenting." },
-                pontos: { "Michael Faraday": 2, "Arquimedes": 1 }
-            },
-            {
-                texto: { pt: "Sou persistente e acredito que mudanças são possíveis.", en: "I am persistent and believe change is possible." },
-                pontos: { "Nelson Mandela": 2, "Gutenberg": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "4. Se você pudesse deixar uma contribuição para o mundo, qual seria?",
-            en: "4. If you could make a contribution to the world, what would it be?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Ajudar a melhorar a saúde e a qualidade de vida.", en: "Help improve health and quality of life." },
-                pontos: { "Hipócrates": 2, "Hildegarda de Bingen": 1 }
-            },
-            {
-                texto: { pt: "Criar uma descoberta científica ou invenção.", en: "Create a scientific discovery or invention." },
-                pontos: { "Michael Faraday": 1, "Arquimedes": 2, "Albert Einstein": 1 }
-            },
-            {
-                texto: { pt: "Desenvolver algo tecnológico que facilite a vida.", en: "Develop technology that makes life easier." },
-                pontos: { "Ada Lovelace": 2, "Gutenberg": 1 }
-            },
-            {
-                texto: { pt: "Lutar por um mundo mais justo para todos.", en: "Fight for a fairer world for everyone." },
-                pontos: { "Nelson Mandela": 2, "Hildegarda de Bingen": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "5. O que mais desperta sua curiosidade?",
-            en: "5. What makes you most curious?"
-        },
-        respostas: [
-            {
-                texto: { pt: "O funcionamento do universo e seus mistérios.", en: "How the universe works and its mysteries." },
-                pontos: { "Albert Einstein": 2, "Arquimedes": 1 }
-            },
-            {
-                texto: { pt: "Como as máquinas, computadores e tecnologias funcionam.", en: "How machines, computers and technology work." },
-                pontos: { "Ada Lovelace": 2, "Michael Faraday": 1 }
-            },
-            {
-                texto: { pt: "A natureza, os seres vivos e suas relações.", en: "Nature, living beings and their relationships." },
-                pontos: { "Hildegarda de Bingen": 2, "Hipócrates": 1 }
-            },
-            {
-                texto: { pt: "A história, as pessoas e as transformações sociais.", en: "History, people and social transformations." },
-                pontos: { "Nelson Mandela": 2, "Gutenberg": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "6. Em um trabalho em grupo, qual papel você provavelmente assumiria?",
-            en: "6. In a group project, which role would you probably take?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Pesquisar informações e organizar tudo.", en: "Research information and organize everything." },
-                pontos: { "Gutenberg": 1, "Hipócrates": 2 }
-            },
-            {
-                texto: { pt: "Pensar nas ideias e propor soluções diferentes.", en: "Think of ideas and suggest different solutions." },
-                pontos: { "Ada Lovelace": 2, "Albert Einstein": 1 }
-            },
-            {
-                texto: { pt: "Testar as ideias na prática e descobrir o que funciona.", en: "Test ideas in practice and find out what works." },
-                pontos: { "Michael Faraday": 2, "Arquimedes": 1 }
-            },
-            {
-                texto: { pt: "Organizar o grupo e garantir que todos sejam ouvidos.", en: "Organize the group and make sure everyone is heard." },
-                pontos: { "Nelson Mandela": 2, "Hildegarda de Bingen": 1 }
-            }
-        ]
-    },
-
-    {
-        pergunta: {
-            pt: "7. Qual frase mais combina com seu jeito de pensar?",
-            en: "7. Which sentence best matches your way of thinking?"
-        },
-        respostas: [
-            {
-                texto: { pt: "Sempre existe algo novo para aprender.", en: "There is always something new to learn." },
-                pontos: { "Albert Einstein": 2, "Michael Faraday": 1 }
-            },
-            {
-                texto: { pt: "Uma boa ideia pode mudar o mundo.", en: "A good idea can change the world." },
-                pontos: { "Ada Lovelace": 2, "Gutenberg": 1 }
-            },
-            {
-                texto: { pt: "Conhecimento também serve para ajudar as pessoas.", en: "Knowledge can also help people." },
-                pontos: { "Hipócrates": 1, "Nelson Mandela": 2 }
-            },
-            {
-                texto: { pt: "Não precisamos pensar igual para encontrar soluções.", en: "We do not need to think alike to find solutions." },
-                pontos: { "Arquimedes": 1, "Hildegarda de Bingen": 2 }
-            }
-        ]
-    }
-
+  {
+    pt: 'Quando aparece um problema difícil, o que você costuma fazer?',
+    en: 'When you face a difficult problem, what do you usually do?',
+    respostas: [
+      ['Tento entender o problema observando os detalhes.', 'I try to understand it by observing the details.', 'Hipócrates', 'Michael Faraday'],
+      ['Procuro uma solução lógica e faço cálculos.', 'I look for a logical solution and do calculations.', 'Arquimedes', 'Albert Einstein'],
+      ['Imagino possibilidades e penso em criar algo.', 'I imagine possibilities and think about creating something.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Penso em como o problema afeta outras pessoas.', 'I think about how the problem affects other people.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
+  },
+  {
+    pt: 'Qual atividade você mais gostaria de fazer?',
+    en: 'Which activity would you most like to do?',
+    respostas: [
+      ['Descobrir como o corpo humano e a natureza funcionam.', 'Discover how the human body and nature work.', 'Hipócrates', 'Hildegarda de Bingen'],
+      ['Construir, inventar ou testar alguma coisa.', 'Build, invent or test something.', 'Arquimedes', 'Michael Faraday'],
+      ['Criar um programa ou projeto tecnológico.', 'Create a program or technology project.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Participar de uma ação que ajude a sociedade.', 'Take part in an action that helps society.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
+  },
+  {
+    pt: 'Qual característica mais combina com você?',
+    en: 'Which characteristic describes you best?',
+    respostas: [
+      ['Sou observador(a) e gosto de compreender as coisas.', 'I am observant and like understanding things.', 'Hipócrates', 'Albert Einstein'],
+      ['Sou criativo(a) e gosto de inventar.', 'I am creative and like inventing.', 'Ada Lovelace', 'Arquimedes'],
+      ['Sou curioso(a) e gosto de experimentar.', 'I am curious and like experimenting.', 'Michael Faraday', 'Arquimedes'],
+      ['Sou persistente e acredito que mudanças são possíveis.', 'I am persistent and believe change is possible.', 'Nelson Mandela', 'Johannes Gutenberg']
+    ]
+  },
+  {
+    pt: 'Se pudesse deixar uma contribuição para o mundo, qual seria?',
+    en: 'If you could make a contribution to the world, what would it be?',
+    respostas: [
+      ['Melhorar a saúde e a qualidade de vida.', 'Improve health and quality of life.', 'Hipócrates', 'Hildegarda de Bingen'],
+      ['Criar uma descoberta científica ou invenção.', 'Make a scientific discovery or invention.', 'Arquimedes', 'Albert Einstein'],
+      ['Desenvolver algo tecnológico que facilite a vida.', 'Develop technology that makes life easier.', 'Ada Lovelace', 'Michael Faraday'],
+      ['Lutar por um mundo mais justo.', 'Fight for a fairer world.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
+  },
+  {
+    pt: 'O que mais desperta sua curiosidade?',
+    en: 'What makes you most curious?',
+    respostas: [
+      ['O funcionamento do universo e seus mistérios.', 'How the universe works and its mysteries.', 'Albert Einstein', 'Arquimedes'],
+      ['Como máquinas e computadores funcionam.', 'How machines and computers work.', 'Ada Lovelace', 'Michael Faraday'],
+      ['A natureza e os seres vivos.', 'Nature and living things.', 'Hildegarda de Bingen', 'Hipócrates'],
+      ['A história e as transformações sociais.', 'History and social changes.', 'Nelson Mandela', 'Johannes Gutenberg']
+    ]
+  },
+  {
+    pt: 'Em um trabalho em grupo, qual papel você provavelmente assumiria?',
+    en: 'In a group project, which role would you probably take?',
+    respostas: [
+      ['Pesquisar informações e organizar tudo.', 'Research information and organize everything.', 'Hipócrates', 'Johannes Gutenberg'],
+      ['Pensar nas ideias e propor soluções diferentes.', 'Think of ideas and suggest different solutions.', 'Ada Lovelace', 'Albert Einstein'],
+      ['Testar as ideias na prática.', 'Test ideas in practice.', 'Michael Faraday', 'Arquimedes'],
+      ['Organizar o grupo e ouvir todos.', 'Organize the group and listen to everyone.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
+  },
+  {
+    pt: 'Qual frase mais combina com seu jeito de pensar?',
+    en: 'Which sentence best matches your way of thinking?',
+    respostas: [
+      ['Sempre existe algo novo para aprender.', 'There is always something new to learn.', 'Albert Einstein', 'Michael Faraday'],
+      ['Uma boa ideia pode mudar o mundo.', 'A good idea can change the world.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Conhecimento também serve para ajudar as pessoas.', 'Knowledge can also help people.', 'Hipócrates', 'Nelson Mandela'],
+      ['Não precisamos pensar igual para encontrar soluções.', 'We do not need to think alike to find solutions.', 'Arquimedes', 'Hildegarda de Bingen']
+    ]
+  }
 ];
-
-
-// PONTUAÇÃO
 
 let perguntaAtual = 0;
 let pontuacao = {};
 
 function iniciarQuiz() {
+  perguntaAtual = 0;
+  pontuacao = {};
 
-    perguntaAtual = 0;
-    pontuacao = {};
+  personalidades.forEach((p) => {
+    pontuacao[p.nome] = 0;
+  });
 
-    personalidades.forEach(personagem => {
-        pontuacao[personagem.nome] = 0;
-    });
-
-    mostrarPergunta();
-
+  mostrarPergunta();
 }
-
-
-// MOSTRAR PERGUNTAS
 
 function mostrarPergunta() {
+  if (perguntaAtual >= perguntas.length) {
+    mostrarResultado();
+    return;
+  }
 
-    if (perguntaAtual >= perguntas.length) {
-        mostrarResultado();
-        return;
-    }
+  const pergunta = perguntas[perguntaAtual];
+  quizConteudo.innerHTML = '';
 
-    const pergunta = perguntas[perguntaAtual];
+  const titulo = document.createElement('h3');
+  titulo.className = 'text-2xl font-bold text-[#713B50] mb-6';
+  titulo.textContent = `${perguntaAtual + 1}. ${ingles ? pergunta.en : pergunta.pt}`;
+  quizConteudo.appendChild(titulo);
 
-    quizConteudo.innerHTML = "";
+  pergunta.respostas.forEach((resposta) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'resposta-quiz block w-full text-left p-4 mb-4 rounded-xl border border-[#E3C3CE] bg-white transition';
+    botao.textContent = ingles ? resposta[1] : resposta[0];
 
-    const titulo = document.createElement("h3");
-
-    titulo.className = "text-2xl font-bold text-[#713B50] mb-6";
-
-    titulo.textContent = pergunta.pergunta[idiomaAtual];
-
-    quizConteudo.appendChild(titulo);
-
-    pergunta.respostas.forEach(resposta => {
-
-        const botao = document.createElement("button");
-
-        botao.className =
-            "resposta-quiz block w-full text-left p-4 mb-4 rounded-xl border border-[#E3C3CE] bg-white transition";
-
-        botao.textContent = resposta.texto[idiomaAtual];
-
-        botao.addEventListener("click", function() {
-
-            for (let nome in resposta.pontos) {
-                pontuacao[nome] += resposta.pontos[nome];
-            }
-
-            perguntaAtual++;
-
-            mostrarPergunta();
-
-        });
-
-        quizConteudo.appendChild(botao);
-
+    botao.addEventListener('click', () => {
+      pontuacao[resposta[2]] += 2;
+      pontuacao[resposta[3]] += 1;
+      perguntaAtual++;
+      mostrarPergunta();
     });
 
-    const progresso = document.createElement("p");
+    quizConteudo.appendChild(botao);
+  });
 
-    progresso.className = "text-sm text-[#857587] mt-6";
+  const progresso = document.createElement('p');
+  progresso.className = 'text-sm text-[#857587] mt-6';
+  progresso.textContent = ingles
+    ? `Question ${perguntaAtual + 1} of ${perguntas.length}`
+    : `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
 
-    progresso.textContent =
-        idiomaAtual === "pt"
-            ? "Pergunta " + (perguntaAtual + 1) + " de " + perguntas.length
-            : "Question " + (perguntaAtual + 1) + " of " + perguntas.length;
-
-    quizConteudo.appendChild(progresso);
-
+  quizConteudo.appendChild(progresso);
 }
-
-
-// RESULTADO
 
 function mostrarResultado() {
+  const nomeResultado = Object.keys(pontuacao)
+    .sort((a, b) => pontuacao[b] - pontuacao[a])[0];
 
-    let maiorPontuacao = -1;
-    let resultado = "";
+  const p = personalidades.find((item) => item.nome === nomeResultado);
+  quizConteudo.innerHTML = '';
 
-    for (let nome in pontuacao) {
+  const container = document.createElement('div');
+  container.className = 'text-center';
 
-        if (pontuacao[nome] > maiorPontuacao) {
+  const imagem = document.createElement('img');
+  imagem.src = p.foto;
+  imagem.alt = ingles ? p.en : p.nome;
+  imagem.className = 'w-40 h-40 object-cover object-top rounded-full mx-auto mb-5';
+  imagem.onerror = () => {
+    imagem.style.display = 'none';
+  };
 
-            maiorPontuacao = pontuacao[nome];
-            resultado = nome;
+  const subtitulo = document.createElement('p');
+  subtitulo.className = 'text-[#8D5369] font-semibold mb-3';
+  subtitulo.textContent = ingles ? 'YOUR RESULT' : 'SEU RESULTADO';
 
-        }
+  const titulo = document.createElement('h2');
+  titulo.className = 'text-3xl font-bold text-[#713B50] mb-4';
+  titulo.textContent = ingles
+    ? `You identify with ${p.en}!`
+    : `Você se identifica com ${p.nome}!`;
 
-    }
+  const area = document.createElement('p');
+  area.className = 'text-[#8D5369] mb-5';
+  area.textContent = ingles ? p.areaEn : p.area;
 
-    const personagem = personalidades.find(p => p.nome === resultado);
+  const bio = document.createElement('p');
+  bio.className = 'text-left leading-relaxed bg-[#F3E2E7] rounded-2xl p-6 mb-6';
+  bio.textContent = ingles ? p.bioEn : p.bio;
 
-    const motivos = {
+  const repetir = document.createElement('button');
+  repetir.type = 'button';
+  repetir.id = 'refazerQuiz';
+  repetir.className = 'botao px-6 py-3 rounded-xl';
+  repetir.textContent = ingles ? 'Try again' : 'Refazer quiz';
+  repetir.addEventListener('click', iniciarQuiz);
 
-        "Hipócrates": {
-            pt: "Você se identifica com a observação, o cuidado e a busca por compreender as pessoas e o mundo. Assim como Hipócrates, valoriza a investigação e o conhecimento que pode ajudar outras pessoas.",
-            en: "You identify with observation, care and the search to understand people and the world. Like Hippocrates, you value research and knowledge that can help others."
-        },
-
-        "Arquimedes": {
-            pt: "Você tem um lado lógico, criativo e gosta de encontrar soluções para desafios. Assim como Arquimedes, seu jeito de pensar combina raciocínio, curiosidade e criatividade.",
-            en: "You are logical and creative and enjoy finding solutions to challenges. Like Archimedes, your way of thinking combines reasoning, curiosity and creativity."
-        },
-
-        "Hildegarda de Bingen": {
-            pt: "Você tem curiosidade por diferentes áreas, valoriza a criatividade e gosta de enxergar conexões entre assuntos. Assim como Hildegarda, seu conhecimento pode ir muito além de uma única área.",
-            en: "You are curious about different fields, value creativity and enjoy connecting different subjects. Like Hildegard, your knowledge can go beyond a single area."
-        },
-
-        "Gutenberg": {
-            pt: "Você acredita que ideias e informações podem transformar o mundo. Assim como Gutenberg, valoriza a comunicação, a criatividade e a possibilidade de compartilhar conhecimentos.",
-            en: "You believe ideas and information can transform the world. Like Gutenberg, you value communication, creativity and sharing knowledge."
-        },
-
-        "Ada Lovelace": {
-            pt: "Você tem imaginação, gosta de pensar no futuro e enxergar possibilidades onde outras pessoas talvez não vejam. Assim como Ada, combina criatividade com pensamento lógico.",
-            en: "You have imagination, enjoy thinking about the future and seeing possibilities others may not notice. Like Ada, you combine creativity with logical thinking."
-        },
-
-        "Michael Faraday": {
-            pt: "Você tem espírito investigativo e gosta de descobrir como as coisas funcionam. Assim como Faraday, aprender, testar e explorar novas ideias fazem parte do seu jeito de pensar.",
-            en: "You have an investigative spirit and enjoy discovering how things work. Like Faraday, learning, testing and exploring new ideas are part of your way of thinking."
-        },
-
-        "Nelson Mandela": {
-            pt: "Você valoriza a justiça, a igualdade e acredita que suas atitudes podem fazer diferença na vida das pessoas. Assim como Mandela, tem um lado persistente e preocupado com a sociedade.",
-            en: "You value justice and equality and believe your actions can make a difference in people's lives. Like Mandela, you are persistent and care about society."
-        },
-
-        "Albert Einstein": {
-            pt: "Você é curioso(a), questionador(a) e gosta de explorar ideias que vão além do óbvio. Assim como Einstein, seu jeito de pensar busca compreender os mistérios e possibilidades do mundo.",
-            en: "You are curious, questioning and enjoy exploring ideas beyond the obvious. Like Einstein, your way of thinking seeks to understand the mysteries and possibilities of the world."
-        }
-
-    };
-
-    const nome = idiomaAtual === "pt"
-        ? personagem.nome
-        : personagem.ingles;
-
-    const motivo = motivos[personagem.nome][idiomaAtual];
-
-    quizConteudo.innerHTML = `
-
-        <div class="text-center">
-
-            <div class="text-7xl mb-5">
-                ${personagem.emoji}
-            </div>
-
-            <p class="text-[#8D5369] font-semibold mb-3">
-                ${idiomaAtual === "pt" ? "SEU RESULTADO" : "YOUR RESULT"}
-            </p>
-
-            <h2 class="text-3xl font-bold text-[#713B50] mb-4">
-                ${idiomaAtual === "pt"
-                    ? "Você se identifica com " + nome + "!"
-                    : "You identify with " + nome + "!"}
-            </h2>
-
-            <p class="text-[#8D5369] mb-5">
-                ${personagem.area}
-            </p>
-
-            <div class="bg-[#F3E2E7] rounded-2xl p-6 text-left mb-6">
-
-                <p class="text-[#443541] leading-relaxed">
-                    ${motivo}
-                </p>
-
-            </div>
-
-            <div class="bg-[#FBF7F2] border border-[#E8D9DF] rounded-2xl p-6 text-left mb-6">
-
-                <h3 class="text-xl font-bold text-[#713B50] mb-4">
-                    ${idiomaAtual === "pt"
-                        ? "Um pouco sobre " + nome
-                        : "A little about " + nome}
-                </h3>
-
-                <p class="text-[#655563] leading-relaxed mb-4">
-                    ${idiomaAtual === "pt"
-                        ? personagem.resumo
-                        : personagem.resumoEN}
-                </p>
-
-                <p class="text-[#443541] leading-relaxed">
-                    ${idiomaAtual === "pt"
-                        ? personagem.bio
-                        : personagem.bioEN}
-                </p>
-
-            </div>
-
-            <button
-                id="refazerQuiz"
-                class="botao px-6 py-3 rounded-xl">
-
-                ${idiomaAtual === "pt" ? "Refazer quiz" : "Retake quiz"}
-
-            </button>
-
-        </div>
-
-    `;
-
-    document.getElementById("refazerQuiz").addEventListener("click", iniciarQuiz);
-
+  container.append(imagem, subtitulo, titulo, area, bio, repetir);
+  quizConteudo.appendChild(container);
 }
 
+function traduzirPagina() {
+  ingles = !ingles;
+  document.documentElement.lang = ingles ? 'en' : 'pt-BR';
 
-// INICIALIZAÇÃO
+  document.querySelectorAll('[data-pt][data-en]').forEach((elemento) => {
+    elemento.textContent = ingles ? elemento.dataset.en : elemento.dataset.pt;
+  });
 
-criarCards(personalidades);
+  $('idioma').textContent = ingles ? '🇧🇷 Português' : '🇺🇸 English';
 
+  busca.placeholder = ingles
+    ? '🔎 Search by name, field or topic...'
+    : '🔎 Pesquise por nome, área ou assunto...';
+
+  const nomesEpocas = ingles
+    ? ['', 'Ancient History', 'Middle Ages', 'Industrial Revolution', '20th Century']
+    : ['Todas as épocas', 'Antiguidade', 'Idade Média', 'Revolução Industrial', 'Século XX'];
+
+  Array.from(filtro.options).forEach((opcao, indice) => {
+    opcao.textContent = nomesEpocas[indice];
+  });
+
+  filtrar();
+  iniciarQuiz();
+
+  if (!$('modal').classList.contains('hidden') && pessoaNoModal) {
+    abrirModal(pessoaNoModal);
+  }
+}
+
+$('idioma').addEventListener('click', traduzirPagina);
+
+criarCards();
 iniciarQuiz();
