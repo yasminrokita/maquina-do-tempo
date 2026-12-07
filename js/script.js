@@ -1,5 +1,6 @@
 
 // MÁQUINA DO TEMPO — JavaScript
+// Este arquivo deve ficar dentro da pasta "js".
 
 const personalidades = [
   {
@@ -14,7 +15,7 @@ const personalidades = [
   {
     nome: "Arquimedes", en: "Archimedes", epoca: "Antiguidade", epocaEn: "Ancient History",
     area: "Matemática e Engenharia", areaEn: "Mathematics and Engineering", data: "c. 287–212 a.C.", dataEn: "c. 287–212 BC", emoji: "📐",
-    foto: "https://media.gettyimages.com/id/56217082/pt/foto/unspecified-archimedes-greek-scholarly-engraving-b-n-f-colourized-photo.jpg?s=612x612&w=gi&k=20&c=qkIH22T16CrwMK_S3GOtjh-nFvAUmeG7m-WvX8HSY4o=",
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAqsW_3bg7Q4DzCVzYvHDl2AKLBSODgBmFAwg6aeBAYk8QGPA4Kgpo_OE&s=10",
     resumo: "Matemático e inventor que usava a criatividade e o raciocínio para resolver problemas.",
     resumoEn: "A mathematician and inventor who used creativity and reasoning to solve problems.",
     bio: "Arquimedes foi um matemático, físico e inventor da Grécia Antiga. Contribuiu para a geometria, a mecânica e a engenharia. É conhecido por estudos sobre alavancas, equilíbrio e empuxo, princípio relacionado ao comportamento dos corpos em líquidos. Suas descobertas influenciaram diversas áreas da ciência.",
@@ -99,8 +100,7 @@ function criarCards(lista = personalidades) {
 
     imagem.onerror = () => {
       imagem.onerror = null;
-      imagem.src = 'https://placehold.co/600x420/F3E2E7/713B50?text=' +
-        encodeURIComponent(ingles ? 'Image unavailable' : 'Imagem indisponível');
+      imagem.src = 'https://placehold.co/600x420/F3E2E7/713B50?text=' + encodeURIComponent(ingles ? 'Image unavailable' : 'Imagem indisponível');
       imagem.style.objectFit = 'contain';
     };
 
@@ -192,68 +192,96 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') fecharModal();
 });
 
-// QUIZ DE CONHECIMENTOS GERAIS
+// PERGUNTAS DO QUIZ
 
 const perguntas = [
   {
-    pt: "Quem é conhecido como o pai da medicina?",
-    en: "Who is known as the father of medicine?",
-    respostas: ["Arquimedes", "Hipócrates", "Albert Einstein", "Nelson Mandela"],
-    respostasEn: ["Archimedes", "Hippocrates", "Albert Einstein", "Nelson Mandela"],
-    correta: 1
+    pt: 'Quando aparece um problema difícil, o que você costuma fazer?',
+    en: 'When you face a difficult problem, what do you usually do?',
+    respostas: [
+      ['Tento entender o problema observando os detalhes.', 'I try to understand it by observing the details.', 'Hipócrates', 'Michael Faraday'],
+      ['Procuro uma solução lógica e faço cálculos.', 'I look for a logical solution and do calculations.', 'Arquimedes', 'Albert Einstein'],
+      ['Imagino possibilidades e penso em criar algo.', 'I imagine possibilities and think about creating something.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Penso em como o problema afeta outras pessoas.', 'I think about how the problem affects other people.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
   },
   {
-    pt: "Qual foi uma das principais áreas de estudo de Arquimedes?",
-    en: "What was one of Archimedes' main fields of study?",
-    respostas: ["Matemática", "Literatura", "Música", "Política"],
-    respostasEn: ["Mathematics", "Literature", "Music", "Politics"],
-    correta: 0
+    pt: 'Qual atividade você mais gostaria de fazer?',
+    en: 'Which activity would you most like to do?',
+    respostas: [
+      ['Descobrir como o corpo humano e a natureza funcionam.', 'Discover how the human body and nature work.', 'Hipócrates', 'Hildegarda de Bingen'],
+      ['Construir, inventar ou testar alguma coisa.', 'Build, invent or test something.', 'Arquimedes', 'Michael Faraday'],
+      ['Criar um programa ou projeto tecnológico.', 'Create a program or technology project.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Participar de uma ação que ajude a sociedade.', 'Take part in an action that helps society.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
   },
   {
-    pt: "Quem contribuiu para a difusão da imprensa de tipos móveis na Europa?",
-    en: "Who helped spread movable-type printing in Europe?",
-    respostas: ["Michael Faraday", "Nelson Mandela", "Johannes Gutenberg", "Hipócrates"],
-    respostasEn: ["Michael Faraday", "Nelson Mandela", "Johannes Gutenberg", "Hippocrates"],
-    correta: 2
+    pt: 'Qual característica mais combina com você?',
+    en: 'Which characteristic describes you best?',
+    respostas: [
+      ['Sou observador(a) e gosto de compreender as coisas.', 'I am observant and like understanding things.', 'Hipócrates', 'Albert Einstein'],
+      ['Sou criativo(a) e gosto de inventar.', 'I am creative and like inventing.', 'Ada Lovelace', 'Arquimedes'],
+      ['Sou curioso(a) e gosto de experimentar.', 'I am curious and like experimenting.', 'Michael Faraday', 'Arquimedes'],
+      ['Sou persistente e acredito que mudanças são possíveis.', 'I am persistent and believe change is possible.', 'Nelson Mandela', 'Johannes Gutenberg']
+    ]
   },
   {
-    pt: "Quem é considerada uma das primeiras programadoras da história?",
-    en: "Who is considered one of the first computer programmers in history?",
-    respostas: ["Hildegarda de Bingen", "Ada Lovelace", "Marie Curie", "Hipócrates"],
-    respostasEn: ["Hildegard of Bingen", "Ada Lovelace", "Marie Curie", "Hippocrates"],
-    correta: 1
+    pt: 'Se pudesse deixar uma contribuição para o mundo, qual seria?',
+    en: 'If you could make a contribution to the world, what would it be?',
+    respostas: [
+      ['Melhorar a saúde e a qualidade de vida.', 'Improve health and quality of life.', 'Hipócrates', 'Hildegarda de Bingen'],
+      ['Criar uma descoberta científica ou invenção.', 'Make a scientific discovery or invention.', 'Arquimedes', 'Albert Einstein'],
+      ['Desenvolver algo tecnológico que facilite a vida.', 'Develop technology that makes life easier.', 'Ada Lovelace', 'Michael Faraday'],
+      ['Lutar por um mundo mais justo.', 'Fight for a fairer world.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
   },
   {
-    pt: "Qual cientista desenvolveu a teoria da relatividade?",
-    en: "Which scientist developed the theory of relativity?",
-    respostas: ["Albert Einstein", "Arquimedes", "Michael Faraday", "Nelson Mandela"],
-    respostasEn: ["Albert Einstein", "Archimedes", "Michael Faraday", "Nelson Mandela"],
-    correta: 0
+    pt: 'O que mais desperta sua curiosidade?',
+    en: 'What makes you most curious?',
+    respostas: [
+      ['O funcionamento do universo e seus mistérios.', 'How the universe works and its mysteries.', 'Albert Einstein', 'Arquimedes'],
+      ['Como máquinas e computadores funcionam.', 'How machines and computers work.', 'Ada Lovelace', 'Michael Faraday'],
+      ['A natureza e os seres vivos.', 'Nature and living things.', 'Hildegarda de Bingen', 'Hipócrates'],
+      ['A história e as transformações sociais.', 'History and social changes.', 'Nelson Mandela', 'Johannes Gutenberg']
+    ]
   },
   {
-    pt: "Quem lutou contra o apartheid na África do Sul?",
-    en: "Who fought against apartheid in South Africa?",
-    respostas: ["Johannes Gutenberg", "Hipócrates", "Nelson Mandela", "Ada Lovelace"],
-    respostasEn: ["Johannes Gutenberg", "Hippocrates", "Nelson Mandela", "Ada Lovelace"],
-    correta: 2
+    pt: 'Em um trabalho em grupo, qual papel você provavelmente assumiria?',
+    en: 'In a group project, which role would you probably take?',
+    respostas: [
+      ['Pesquisar informações e organizar tudo.', 'Research information and organize everything.', 'Hipócrates', 'Johannes Gutenberg'],
+      ['Pensar nas ideias e propor soluções diferentes.', 'Think of ideas and suggest different solutions.', 'Ada Lovelace', 'Albert Einstein'],
+      ['Testar as ideias na prática.', 'Test ideas in practice.', 'Michael Faraday', 'Arquimedes'],
+      ['Organizar o grupo e ouvir todos.', 'Organize the group and listen to everyone.', 'Nelson Mandela', 'Hildegarda de Bingen']
+    ]
   },
   {
-    pt: "Michael Faraday ficou conhecido por suas pesquisas sobre:",
-    en: "Michael Faraday became known for his research on:",
-    respostas: ["Pintura e escultura", "Eletricidade e magnetismo", "Literatura", "Astronomia"],
-    respostasEn: ["Painting and sculpture", "Electricity and magnetism", "Literature", "Astronomy"],
-    correta: 1
+    pt: 'Qual frase mais combina com seu jeito de pensar?',
+    en: 'Which sentence best matches your way of thinking?',
+    respostas: [
+      ['Sempre existe algo novo para aprender.', 'There is always something new to learn.', 'Albert Einstein', 'Michael Faraday'],
+      ['Uma boa ideia pode mudar o mundo.', 'A good idea can change the world.', 'Ada Lovelace', 'Johannes Gutenberg'],
+      ['Conhecimento também serve para ajudar as pessoas.', 'Knowledge can also help people.', 'Hipócrates', 'Nelson Mandela'],
+      ['Não precisamos pensar igual para encontrar soluções.', 'We do not need to think alike to find solutions.', 'Arquimedes', 'Hildegarda de Bingen']
+    ]
   }
 ];
 
+// CONTROLE DO QUIZ
+
 let perguntaAtual = 0;
-let acertos = 0;
-let respondeu = false;
+let pontuacao = {};
+let respostaSelecionada = null;
 
 function iniciarQuiz() {
   perguntaAtual = 0;
-  acertos = 0;
-  respondeu = false;
+  respostaSelecionada = null;
+  pontuacao = {};
+
+  personalidades.forEach((p) => {
+    pontuacao[p.nome] = 0;
+  });
+
   mostrarPergunta();
 }
 
@@ -263,146 +291,111 @@ function mostrarPergunta() {
     return;
   }
 
-  respondeu = false;
+  respostaSelecionada = null;
 
   const pergunta = perguntas[perguntaAtual];
   quizConteudo.innerHTML = '';
 
   const titulo = document.createElement('h3');
   titulo.className = 'text-2xl font-bold text-[#713B50] mb-6';
-  titulo.textContent = `${perguntaAtual + 1}. ${
-    ingles ? pergunta.en : pergunta.pt
-  }`;
-
+  titulo.textContent = `${perguntaAtual + 1}. ${ingles ? pergunta.en : pergunta.pt}`;
   quizConteudo.appendChild(titulo);
 
-  const alternativas = ingles
-    ? pergunta.respostasEn
-    : pergunta.respostas;
-
-  alternativas.forEach((resposta, indice) => {
+  pergunta.respostas.forEach((resposta) => {
     const botao = document.createElement('button');
-
     botao.type = 'button';
-    botao.className =
-      'resposta-quiz block w-full text-left p-4 mb-4 rounded-xl border border-[#E3C3CE] bg-white transition';
-
-    botao.textContent = resposta;
+    botao.className = 'resposta-quiz block w-full text-left p-4 mb-4 rounded-xl border border-[#E3C3CE] bg-white transition';
+    botao.textContent = ingles ? resposta[1] : resposta[0];
 
     botao.addEventListener('click', () => {
-      if (respondeu) return;
+      respostaSelecionada = resposta;
 
-      respondeu = true;
-
-      const botoes = quizConteudo.querySelectorAll('.resposta-quiz');
-
-      botoes.forEach((outroBotao, i) => {
-        outroBotao.disabled = true;
-
-        if (i === pergunta.correta) {
-          outroBotao.classList.remove('bg-white');
-          outroBotao.classList.add(
-            'bg-green-100',
-            'border-green-500',
-            'text-green-800'
-          );
-        }
+      document.querySelectorAll('.resposta-quiz').forEach((b) => {
+        b.classList.remove('bg-[#F3E2E7]', 'border-[#713B50]');
       });
 
-      const mensagem = document.createElement('p');
-      mensagem.className = 'font-bold mt-4 mb-3';
-
-      if (indice === pergunta.correta) {
-        acertos++;
-
-        mensagem.textContent = ingles
-          ? 'Correct! Well done!'
-          : 'Você acertou! Muito bem!';
-
-        mensagem.classList.add('text-green-700');
-      } else {
-        botao.classList.remove('bg-white');
-        botao.classList.add(
-          'bg-red-100',
-          'border-red-500',
-          'text-red-800'
-        );
-
-        mensagem.textContent = ingles
-          ? 'Incorrect! The correct answer is highlighted in green.'
-          : 'Você errou! A resposta correta está destacada em verde.';
-
-        mensagem.classList.add('text-red-700');
-      }
-
-      quizConteudo.appendChild(mensagem);
-
-      const proxima = document.createElement('button');
-      proxima.type = 'button';
-      proxima.className = 'botao rounded-xl px-6 py-3 mt-3';
-
-      proxima.textContent =
-        perguntaAtual === perguntas.length - 1
-          ? (ingles ? 'See result' : 'Ver resultado')
-          : (ingles ? 'Next question' : 'Próxima pergunta');
-
-      proxima.addEventListener('click', () => {
-        perguntaAtual++;
-        mostrarPergunta();
-      });
-
-      quizConteudo.appendChild(proxima);
+      botao.classList.add('bg-[#F3E2E7]', 'border-[#713B50]');
+      proxima.disabled = false;
+      proxima.classList.remove('opacity-50', 'cursor-not-allowed');
     });
 
     quizConteudo.appendChild(botao);
   });
 
   const progresso = document.createElement('p');
-  progresso.className = 'text-sm text-[#857587] mt-6';
+  progresso.className = 'text-sm text-[#857587] mt-6 mb-4';
   progresso.textContent = ingles
     ? `Question ${perguntaAtual + 1} of ${perguntas.length}`
     : `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
 
   quizConteudo.appendChild(progresso);
+
+  const proxima = document.createElement('button');
+  proxima.type = 'button';
+  proxima.className = 'botao px-6 py-3 rounded-xl opacity-50 cursor-not-allowed';
+  proxima.textContent = ingles ? 'Next question' : 'Próxima pergunta';
+  proxima.disabled = true;
+
+  proxima.addEventListener('click', () => {
+    if (!respostaSelecionada) return;
+
+    pontuacao[respostaSelecionada[2]] += 2;
+    pontuacao[respostaSelecionada[3]] += 1;
+
+    perguntaAtual++;
+    mostrarPergunta();
+  });
+
+  quizConteudo.appendChild(proxima);
 }
 
+// RESULTADO DO QUIZ
+
 function mostrarResultado() {
+  const nomeResultado = Object.keys(pontuacao)
+    .sort((a, b) => pontuacao[b] - pontuacao[a])[0];
+
+  const p = personalidades.find((item) => item.nome === nomeResultado);
   quizConteudo.innerHTML = '';
+
+  const container = document.createElement('div');
+  container.className = 'text-center';
+
+  const imagem = document.createElement('img');
+  imagem.src = p.foto;
+  imagem.alt = ingles ? p.en : p.nome;
+  imagem.className = 'w-40 h-40 object-cover object-top rounded-full mx-auto mb-5';
+  imagem.onerror = () => {
+    imagem.style.display = 'none';
+  };
+
+  const subtitulo = document.createElement('p');
+  subtitulo.className = 'text-[#8D5369] font-semibold mb-3';
+  subtitulo.textContent = ingles ? 'YOUR RESULT' : 'SEU RESULTADO';
 
   const titulo = document.createElement('h2');
   titulo.className = 'text-3xl font-bold text-[#713B50] mb-4';
-  titulo.textContent = ingles ? 'Quiz completed!' : 'Quiz finalizado!';
+  titulo.textContent = ingles
+    ? `You identify with ${p.en}!`
+    : `Você se identifica com ${p.nome}!`;
 
-  const resultado = document.createElement('p');
-  resultado.className = 'text-xl text-[#655563] mb-6';
-  resultado.textContent = ingles
-    ? `You got ${acertos} out of ${perguntas.length} questions right!`
-    : `Você acertou ${acertos} de ${perguntas.length} perguntas!`;
+  const area = document.createElement('p');
+  area.className = 'text-[#8D5369] mb-5';
+  area.textContent = ingles ? p.areaEn : p.area;
 
-  const mensagem = document.createElement('p');
-  mensagem.className = 'mb-6 text-[#655563]';
-
-  if (acertos === perguntas.length) {
-    mensagem.textContent = ingles
-      ? 'Perfect! You know a lot about these great minds!'
-      : 'Perfeito! Você conhece muito sobre essas grandes mentes!';
-  } else if (acertos >= 4) {
-    mensagem.textContent = ingles
-      ? 'Great job! You did very well!'
-      : 'Muito bem! Você teve um ótimo resultado!';
-  } else {
-    mensagem.textContent = ingles
-      ? 'Keep studying and try again!'
-      : 'Continue estudando e tente novamente!';
-  }
+  const bio = document.createElement('p');
+  bio.className = 'text-left leading-relaxed bg-[#F3E2E7] rounded-2xl p-6 mb-6';
+  bio.textContent = ingles ? p.bioEn : p.bio;
 
   const repetir = document.createElement('button');
   repetir.type = 'button';
-  repetir.className = 'botao rounded-xl px-6 py-3';
+  repetir.id = 'refazerQuiz';
+  repetir.className = 'botao px-6 py-3 rounded-xl';
   repetir.textContent = ingles ? 'Try again' : 'Refazer quiz';
   repetir.addEventListener('click', iniciarQuiz);
 
-  quizConteudo.append(titulo, resultado, mensagem, repetir);
+  container.append(imagem, subtitulo, titulo, area, bio, repetir);
+  quizConteudo.appendChild(container);
 }
 
 // TRADUÇÃO DA PÁGINA
@@ -412,9 +405,7 @@ function traduzirPagina() {
   document.documentElement.lang = ingles ? 'en' : 'pt-BR';
 
   document.querySelectorAll('[data-pt][data-en]').forEach((elemento) => {
-    elemento.textContent = ingles
-      ? elemento.dataset.en
-      : elemento.dataset.pt;
+    elemento.textContent = ingles ? elemento.dataset.en : elemento.dataset.pt;
   });
 
   $('idioma').textContent = ingles ? '🇧🇷 Português' : '🇺🇸 English';
