@@ -14,7 +14,7 @@ const personalidades = [
   {
     nome: "Arquimedes", en: "Archimedes", epoca: "Antiguidade", epocaEn: "Ancient History",
     area: "Matemática e Engenharia", areaEn: "Mathematics and Engineering", data: "c. 287–212 a.C.", dataEn: "c. 287–212 BC", emoji: "📐",
-    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAqsW_3bg7Q4DzCVzYvHDl2AKLBSODgBmFAwg6aeBAYk8QGPA4Kgpo_OE&s=10",
+    foto: "https://media.gettyimages.com/id/56217082/pt/foto/unspecified-archimedes-greek-scholarly-engraving-b-n-f-colourized-photo.jpg?s=612x612&w=gi&k=20&c=qkIH22T16CrwMK_S3GOtjh-nFvAUmeG7m-WvX8HSY4o=",
     resumo: "Matemático e inventor que usava a criatividade e o raciocínio para resolver problemas.",
     resumoEn: "A mathematician and inventor who used creativity and reasoning to solve problems.",
     bio: "Arquimedes foi um matemático, físico e inventor da Grécia Antiga. Contribuiu para a geometria, a mecânica e a engenharia. É conhecido por estudos sobre alavancas, equilíbrio e empuxo, princípio relacionado ao comportamento dos corpos em líquidos. Suas descobertas influenciaram diversas áreas da ciência.",
