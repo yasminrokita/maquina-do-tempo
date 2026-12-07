@@ -1,5 +1,4 @@
 // MÁQUINA DO TEMPO — JavaScript
-// Este arquivo deve ficar dentro da pasta "js".
 
 const personalidades = [
   {
@@ -14,7 +13,7 @@ const personalidades = [
   {
     nome: "Arquimedes", en: "Archimedes", epoca: "Antiguidade", epocaEn: "Ancient History",
     area: "Matemática e Engenharia", areaEn: "Mathematics and Engineering", data: "c. 287–212 a.C.", dataEn: "c. 287–212 BC", emoji: "📐",
-    foto: "https://commons.wikimedia.org/wiki/Special:FilePath/Domenico-Fetti-Archimedes-1620.jpg",
+    foto: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAqsW_3bg7Q4DzCVzYvHDl2AKLBSODgBmFAwg6aeBAYk8QGPA4Kgpo_OE&s=10",
     resumo: "Matemático e inventor que usava a criatividade e o raciocínio para resolver problemas.",
     resumoEn: "A mathematician and inventor who used creativity and reasoning to solve problems.",
     bio: "Arquimedes foi um matemático, físico e inventor da Grécia Antiga. Contribuiu para a geometria, a mecânica e a engenharia. É conhecido por estudos sobre alavancas, equilíbrio e empuxo, princípio relacionado ao comportamento dos corpos em líquidos. Suas descobertas influenciaram diversas áreas da ciência.",
@@ -292,6 +291,8 @@ function mostrarPergunta() {
   titulo.textContent = `${perguntaAtual + 1}. ${ingles ? pergunta.en : pergunta.pt}`;
   quizConteudo.appendChild(titulo);
 
+  let selecionada = false;
+
   pergunta.respostas.forEach((resposta) => {
     const botao = document.createElement('button');
     botao.type = 'button';
@@ -299,10 +300,35 @@ function mostrarPergunta() {
     botao.textContent = ingles ? resposta[1] : resposta[0];
 
     botao.addEventListener('click', () => {
+      if (selecionada) return;
+
+      selecionada = true;
+
+      // Destaca a resposta escolhida em verde.
+      botao.classList.remove('bg-white');
+      botao.classList.add('bg-green-100', 'border-green-500');
+
+      // Desativa todas as alternativas.
+      quizConteudo.querySelectorAll('.resposta-quiz').forEach((outroBotao) => {
+        outroBotao.disabled = true;
+      });
+
+      // Atualiza a pontuação do resultado.
       pontuacao[resposta[2]] += 2;
       pontuacao[resposta[3]] += 1;
-      perguntaAtual++;
-      mostrarPergunta();
+
+      // Cria o botão para avançar.
+      const proxima = document.createElement('button');
+      proxima.type = 'button';
+      proxima.className = 'botao rounded-xl px-6 py-3 mt-4';
+      proxima.textContent = ingles ? 'Next question' : 'Próxima pergunta';
+
+      proxima.addEventListener('click', () => {
+        perguntaAtual++;
+        mostrarPergunta();
+      });
+
+      quizConteudo.appendChild(proxima);
     });
 
     quizConteudo.appendChild(botao);
