@@ -1,428 +1,175 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Máquina do Tempo | Grandes Mentes</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máquina do Tempo | Grandes Mentes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --fundo: #FBF7F2;
-            --vinho: #713B50;
-            --vinho-escuro: #53283B;
-            --rosa: #D9A6B3;
-            --rosa-claro: #F3E2E7;
-            --lilas: #B9A5CC;
-            --texto: #443541;
-        }
-
-        * {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--fundo);
-            color: var(--texto);
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .titulo {
-            color: var(--vinho);
-        }
-
-        .botao {
-            background-color: var(--vinho);
-            color: white;
-            transition: 0.3s;
-        }
-
-        .botao:hover {
-            background-color: var(--vinho-escuro);
-            transform: translateY(-2px);
-        }
-
-        .card {
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .linha {
-            border-left: 3px solid var(--rosa);
-        }
-
-        .decoracao {
-            background: linear-gradient(135deg, #F3E2E7, #E8DDF2);
-        }
-
-        .modal-fundo {
-            background-color: rgba(50, 30, 45, 0.65);
-        }
-
-        .resposta-quiz:hover {
-            background-color: #F3E2E7;
-            border-color: #D9A6B3;
-        }
-
-        input, select {
-            outline-color: var(--rosa);
-        }
-
-        .imagem-pessoa {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-            object-position: center top;
-            border-radius: 12px;
-            margin-bottom: 18px;
-        }
-
-        .botao-saiba {
-            width: 100%;
-            min-height: 46px;
-            margin-top: auto;
-            border-radius: 10px;
-            padding: 12px;
-            font-weight: 600;
-        }
-
-        .banner {
-            min-height: 420px;
-            background:
-                linear-gradient(rgba(54, 27, 43, 0.65), rgba(54, 27, 43, 0.65)),
-                url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=1600')
-                center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            border-radius: 25px;
-            padding: 40px 20px;
-        }
-    </style>
+<style>
+:root{--fundo:#FBF7F2;--vinho:#713B50;--escuro:#53283B;--rosa:#D9A6B3;--texto:#443541}
+*{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:'DM Sans',sans-serif}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.titulo{color:var(--vinho)}
+.botao{background:var(--vinho);color:white;transition:.25s}
+.botao:hover{background:var(--escuro);transform:translateY(-2px)}
+.card{transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px)}
+.linha{border-left:3px solid var(--rosa)}
+.decoracao{background:linear-gradient(135deg,#F3E2E7,#E8DDF2)}
+.saiba{width:100%;margin-top:auto;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center}
+.foto{width:100%;height:210px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px;background:#eee}
+.banner{min-height:100vh;width:100%;background:linear-gradient(100deg,rgba(48,24,39,.88),rgba(113,59,80,.68)),url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
+.modal-fundo{background:rgba(50,30,45,.7)}
+input,select{outline-color:var(--rosa)}
+.resposta-quiz:hover{background:#F3E2E7;border-color:#D9A6B3}
+</style>
 </head>
 
 <body>
 
-    <!-- MENU -->
-
-    <nav class="sticky top-0 z-40 bg-[#FBF7F2] border-b border-[#E8D9DF] shadow-sm">
-        <div class="max-w-7xl mx-auto px-5 py-4 flex flex-wrap justify-between items-center gap-4">
-
-            <a href="#inicio" class="text-xl font-bold titulo">
-                ⏳ Máquina do Tempo
-            </a>
-
-            <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
-                <a href="#inicio" class="hover:text-[#713B50]" data-pt="Início" data-en="Home">Início</a>
-                <a href="#linha" class="hover:text-[#713B50]" data-pt="Linha do tempo" data-en="Timeline">Linha do tempo</a>
-                <a href="#personalidades" class="hover:text-[#713B50]" data-pt="Personalidades" data-en="Personalities">Personalidades</a>
-                <a href="#quiz" class="hover:text-[#713B50]" data-pt="Quiz" data-en="Quiz">Quiz</a>
-
-                <button id="idioma" class="botao px-4 py-2 rounded-xl">
-                    English
-                </button>
-            </div>
-
-        </div>
-    </nav>
-
-    <!-- INÍCIO -->
-
-    <section id="inicio" class="px-6 py-10">
-
-        <div class="max-w-7xl mx-auto">
-
-            <div class="banner shadow-md">
-
-                <div>
-                    <p class="font-semibold mb-4 tracking-wide" data-pt="UM PORTAL PELO TEMPO E PELO CONHECIMENTO" data-en="A JOURNEY THROUGH TIME AND KNOWLEDGE">
-                        UM PORTAL PELO TEMPO E PELO CONHECIMENTO
-                    </p>
-
-                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                        Máquina do Tempo
-                    </h1>
-
-                    <h2 class="text-2xl mb-5" data-pt="Descobrindo grandes mentes" data-en="Discovering great minds">
-                        Descobrindo grandes mentes
-                    </h2>
-
-                    <p class="text-lg max-w-2xl mx-auto leading-relaxed mb-8" data-pt="Viaje por diferentes épocas e conheça pessoas que transformaram a ciência, a tecnologia, a sociedade e a história." data-en="Travel through different eras and discover people who transformed science, technology, society and history.">
-                        Viaje por diferentes épocas e conheça pessoas que transformaram a ciência, a tecnologia, a sociedade e a história.
-                    </p>
-
-                    <a href="#personalidades" class="bg-white text-[#713B50] px-6 py-3 rounded-xl inline-block font-semibold hover:bg-[#F3E2E7] transition" data-pt="Explorar personalidades" data-en="Explore personalities">
-                        Explorar personalidades
-                    </a>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- LINHA DO TEMPO -->
-
-    <section id="linha" class="py-20 px-6">
-
-        <div class="max-w-6xl mx-auto">
-
-            <div class="text-center mb-14">
-
-                <p class="text-[#8D5369] font-semibold mb-3" data-pt="VIAGEM HISTÓRICA" data-en="HISTORICAL JOURNEY">
-                    VIAGEM HISTÓRICA
-                </p>
-
-                <h2 class="text-4xl titulo mb-4" data-pt="Linha do tempo" data-en="Timeline">
-                    Linha do tempo
-                </h2>
-
-                <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Conheça algumas épocas que marcaram o desenvolvimento do conhecimento e as pessoas que fizeram parte delas." data-en="Discover historical periods that shaped knowledge and the people who were part of them.">
-                    Conheça algumas épocas que marcaram o desenvolvimento do conhecimento e as pessoas que fizeram parte delas.
-                </p>
-
-            </div>
-
-            <div class="linha ml-4 md:ml-10 pl-8 md:pl-12 space-y-12">
-
-                <div class="relative">
-
-                    <div class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#713B50] rounded-full border-4 border-[#FBF7F2]"></div>
-
-                    <div class="decoracao rounded-2xl p-6">
-
-                        <h3 class="text-2xl titulo mb-2" data-pt="Antiguidade" data-en="Ancient History">Antiguidade</h3>
-
-                        <p class="text-[#713B50] font-semibold mb-3">800 a.C. – 476 d.C.</p>
-
-                        <p class="text-[#655563] mb-4" data-pt="Período marcado pelo desenvolvimento de importantes conhecimentos filosóficos, matemáticos e científicos." data-en="A period marked by the development of important philosophical, mathematical and scientific knowledge.">
-                            Período marcado pelo desenvolvimento de importantes conhecimentos filosóficos, matemáticos e científicos.
-                        </p>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Hipócrates</span>
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Arquimedes</span>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="relative">
-
-                    <div class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#B9A5CC] rounded-full border-4 border-[#FBF7F2]"></div>
-
-                    <div class="decoracao rounded-2xl p-6">
-
-                        <h3 class="text-2xl titulo mb-2" data-pt="Idade Média" data-en="Middle Ages">Idade Média</h3>
-
-                        <p class="text-[#713B50] font-semibold mb-3">476 – 1453</p>
-
-                        <p class="text-[#655563] mb-4" data-pt="Uma época com diferentes produções culturais, intelectuais e transformações na circulação do conhecimento." data-en="An era of cultural and intellectual production and transformations in the circulation of knowledge.">
-                            Uma época com diferentes produções culturais, intelectuais e transformações na circulação do conhecimento.
-                        </p>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Hildegarda de Bingen</span>
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Gutenberg</span>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="relative">
-
-                    <div class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#D9A6B3] rounded-full border-4 border-[#FBF7F2]"></div>
-
-                    <div class="decoracao rounded-2xl p-6">
-
-                        <h3 class="text-2xl titulo mb-2" data-pt="Revolução Industrial" data-en="Industrial Revolution">Revolução Industrial</h3>
-
-                        <p class="text-[#713B50] font-semibold mb-3">c. 1760 – 1840</p>
-
-                        <p class="text-[#655563] mb-4" data-pt="Período de grandes mudanças tecnológicas, científicas e na maneira de produzir e trabalhar." data-en="A period of major technological and scientific changes and transformations in production and work.">
-                            Período de grandes mudanças tecnológicas, científicas e na maneira de produzir e trabalhar.
-                        </p>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Ada Lovelace</span>
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Michael Faraday</span>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="relative">
-
-                    <div class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#713B50] rounded-full border-4 border-[#FBF7F2]"></div>
-
-                    <div class="decoracao rounded-2xl p-6">
-
-                        <h3 class="text-2xl titulo mb-2" data-pt="Século XX" data-en="20th Century">Século XX</h3>
-
-                        <p class="text-[#713B50] font-semibold mb-3">1901 – 2000</p>
-
-                        <p class="text-[#655563] mb-4" data-pt="Época marcada por importantes descobertas científicas, transformações sociais e movimentos pela igualdade." data-en="An era marked by important scientific discoveries, social transformations and movements for equality.">
-                            Época marcada por importantes descobertas científicas, transformações sociais e movimentos pela igualdade.
-                        </p>
-
-                        <div class="flex flex-wrap gap-3">
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Albert Einstein</span>
-                            <span class="bg-white px-4 py-2 rounded-xl text-[#713B50]">Nelson Mandela</span>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PERSONALIDADES -->
-
-    <section id="personalidades" class="py-20 px-6">
-
-        <div class="max-w-7xl mx-auto">
-
-            <div class="text-center mb-12">
-
-                <p class="text-[#8D5369] font-semibold mb-3" data-pt="GRANDES CONTRIBUIÇÕES" data-en="GREAT CONTRIBUTIONS">
-                    GRANDES CONTRIBUIÇÕES
-                </p>
-
-                <h2 class="text-4xl titulo mb-4" data-pt="Conheça as personalidades" data-en="Meet the personalities">
-                    Conheça as personalidades
-                </h2>
-
-                <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Explore resumos sobre oito pessoas que contribuíram para diferentes áreas do conhecimento. Clique para descobrir mais." data-en="Explore summaries about eight people who contributed to different areas of knowledge. Click to learn more.">
-                    Explore resumos sobre oito pessoas que contribuíram para diferentes áreas do conhecimento. Clique para descobrir mais.
-                </p>
-
-            </div>
-
-            <div class="flex flex-col md:flex-row gap-4 mb-10">
-
-                <input
-                    type="text"
-                    id="busca"
-                    placeholder="🔎 Pesquise por nome, área ou assunto..."
-                    class="w-full p-4 rounded-xl bg-white border border-[#E3C3CE]">
-
-                <select id="filtroEpoca" class="p-4 rounded-xl bg-white border border-[#E3C3CE]">
-                    <option value="" data-pt="Todas as épocas" data-en="All periods">Todas as épocas</option>
-                    <option value="Antiguidade" data-pt="Antiguidade" data-en="Ancient History">Antiguidade</option>
-                    <option value="Idade Média" data-pt="Idade Média" data-en="Middle Ages">Idade Média</option>
-                    <option value="Revolução Industrial" data-pt="Revolução Industrial" data-en="Industrial Revolution">Revolução Industrial</option>
-                    <option value="Século XX" data-pt="Século XX" data-en="20th Century">Século XX</option>
-                </select>
-
-            </div>
-
-            <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-
-            <p id="mensagemVazia" class="hidden text-center text-[#713B50] mt-8" data-pt="Nenhuma personalidade encontrada." data-en="No personality found.">
-                Nenhuma personalidade encontrada.
-            </p>
-
-        </div>
-    </section>
-
-    <!-- QUIZ -->
-
-    <section id="quiz" class="py-20 px-6">
-
-        <div class="max-w-4xl mx-auto">
-
-            <div class="text-center mb-10">
-
-                <p class="text-[#8D5369] font-semibold mb-3" data-pt="DESCUBRA SEU PERFIL" data-en="DISCOVER YOUR PROFILE">
-                    DESCUBRA SEU PERFIL
-                </p>
-
-                <h2 class="text-4xl titulo mb-5" data-pt="Qual grande mente combina com você?" data-en="Which great mind matches your personality?">
-                    Qual grande mente combina com você?
-                </h2>
-
-                <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Responda algumas perguntas sobre seu jeito de pensar, suas ideias e sua forma de enxergar o mundo. No final, descubra com qual personalidade histórica você mais se identifica!" data-en="Answer some questions about how you think, your ideas and your view of the world. At the end, discover which historical personality you identify with most!">
-                    Responda algumas perguntas sobre seu jeito de pensar, suas ideias e sua forma de enxergar o mundo. No final, descubra com qual personalidade histórica você mais se identifica!
-                </p>
-
-            </div>
-
-            <div class="decoracao rounded-[2rem] p-6 md:p-10 shadow-sm">
-
-                <div class="bg-white rounded-2xl p-6 md:p-8">
-                    <div id="quizConteudo"></div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- RODAPÉ -->
-
-    <footer class="bg-[#713B50] text-white py-10 px-6">
-
-        <div class="max-w-6xl mx-auto text-center">
-
-            <p class="text-[#F3E2E7]" data-pt="Descobrindo grandes mentes e suas contribuições para o mundo." data-en="Discovering great minds and their contributions to the world.">
-                Descobrindo grandes mentes e suas contribuições para o mundo.
-            </p>
-
-            <br>
-
-            <p class="text-[#F3E2E7]">
-                Alicia, Jennyfer, Luriany e Yasmin 1° Ano
-            </p>
-
-            <p class="mt-6 text-sm text-[#E8D9DF]">
-                Projeto Integrador 2026
-            </p>
-
-        </div>
-    </footer>
-
-    <!-- MODAL -->
-
-    <div id="modal" class="hidden fixed inset-0 z-50 modal-fundo flex items-center justify-center p-5">
-
-        <div class="bg-[#FBF7F2] rounded-3xl max-w-2xl w-full p-8 shadow-2xl max-h-[85vh] overflow-y-auto">
-
-            <div class="flex justify-between items-start gap-4 mb-6">
-
-                <div>
-                    <p id="modalEpoca" class="text-[#8D5369] font-semibold mb-2"></p>
-                    <h2 id="modalNome" class="text-3xl titulo"></h2>
-                </div>
-
-                <button id="fecharModal" class="text-2xl text-[#713B50] hover:text-[#53283B]" aria-label="Fechar">
-                    ✕
-                </button>
-
-            </div>
-
-            <img id="modalImagem" class="imagem-pessoa" src="" alt="">
-
-            <p id="modalBio" class="text-[#443541] leading-relaxed"></p>
-
-        </div>
+<nav class="sticky top-0 z-40 bg-[#FBF7F2] border-b border-[#E8D9DF] shadow-sm">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex flex-wrap justify-between items-center gap-4">
+    <a href="#inicio" class="text-xl font-bold titulo">⏳ Máquina do Tempo</a>
+    <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+      <a href="#inicio" data-pt="Início" data-en="Home">Início</a>
+      <a href="#linha" data-pt="Linha do tempo" data-en="Timeline">Linha do tempo</a>
+      <a href="#personalidades" data-pt="Personalidades" data-en="People">Personalidades</a>
+      <a href="#quiz" data-pt="Quiz" data-en="Quiz">Quiz</a>
+      <button id="idioma" class="botao rounded-lg px-4 py-2">🇺🇸 English</button>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="banner min-h-screen flex items-center px-6 py-20">
+  <div class="max-w-7xl mx-auto w-full">
+    <p class="font-semibold tracking-widest mb-4" data-pt="UM PORTAL PELO TEMPO E PELO CONHECIMENTO" data-en="A JOURNEY THROUGH TIME AND KNOWLEDGE">UM PORTAL PELO TEMPO E PELO CONHECIMENTO</p>
+    <h1 class="text-5xl md:text-7xl font-bold mb-6">Máquina do Tempo</h1>
+    <h2 class="text-2xl md:text-3xl mb-5" data-pt="Descobrindo grandes mentes" data-en="Discovering great minds">Descobrindo grandes mentes</h2>
+    <p class="text-lg max-w-2xl leading-relaxed mb-8" data-pt="Viaje por diferentes épocas e conheça pessoas que transformaram a ciência, a tecnologia, a sociedade e a história. Descubra suas ideias, contribuições e o impacto que deixaram no mundo." data-en="Travel through different eras and meet people who transformed science, technology, society and history. Discover their ideas, contributions and the impact they left on the world.">Viaje por diferentes épocas e conheça pessoas que transformaram a ciência, a tecnologia, a sociedade e a história. Descubra suas ideias, contribuições e o impacto que deixaram no mundo.</p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#personalidades" class="botao px-6 py-3 rounded-xl" data-pt="Explorar personalidades" data-en="Explore people">Explorar personalidades</a>
+      <a href="#quiz" class="px-6 py-3 rounded-xl border border-white text-white hover:bg-white/20" data-pt="Fazer o quiz" data-en="Take the quiz">Fazer o quiz</a>
+    </div>
+  </div>
+</header>
+
+<section id="linha" class="py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <p class="text-[#8D5369] font-semibold mb-3" data-pt="VIAGEM HISTÓRICA" data-en="A HISTORICAL JOURNEY">VIAGEM HISTÓRICA</p>
+      <h2 class="text-4xl titulo mb-4" data-pt="Linha do tempo" data-en="Timeline">Linha do tempo</h2>
+      <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Conheça algumas épocas que marcaram o desenvolvimento do conhecimento e as pessoas que fizeram parte delas." data-en="Discover eras that shaped the development of knowledge and the people who were part of them.">Conheça algumas épocas que marcaram o desenvolvimento do conhecimento e as pessoas que fizeram parte delas.</p>
     </div>
 
-    <script src="js/script.js"></script>
+    <div class="linha ml-4 md:ml-10 pl-8 md:pl-12 space-y-10">
+      <div class="relative">
+        <span class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#713B50] rounded-full border-4 border-[#FBF7F2]"></span>
+        <div class="decoracao rounded-2xl p-6">
+          <h3 class="text-2xl titulo mb-2" data-pt="Antiguidade" data-en="Ancient History">Antiguidade</h3>
+          <p class="font-semibold text-[#8D5369] mb-3">c. 3000 a.C. – 476 d.C.</p>
+          <p class="text-[#655563]" data-pt="Período marcado pelo desenvolvimento de conhecimentos filosóficos, matemáticos e científicos." data-en="A period marked by the development of philosophical, mathematical and scientific knowledge.">Período marcado pelo desenvolvimento de conhecimentos filosóficos, matemáticos e científicos.</p>
+          <p class="mt-3 text-sm">Hipócrates • Arquimedes</p>
+        </div>
+      </div>
 
+      <div class="relative">
+        <span class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#B9A5CC] rounded-full border-4 border-[#FBF7F2]"></span>
+        <div class="decoracao rounded-2xl p-6">
+          <h3 class="text-2xl titulo mb-2" data-pt="Idade Média" data-en="Middle Ages">Idade Média</h3>
+          <p class="font-semibold text-[#8D5369] mb-3">476 – 1453</p>
+          <p class="text-[#655563]" data-pt="Época de produções culturais e intelectuais e de transformações na circulação do conhecimento." data-en="An era of cultural and intellectual production and changes in the circulation of knowledge.">Época de produções culturais e intelectuais e de transformações na circulação do conhecimento.</p>
+          <p class="mt-3 text-sm">Hildegarda de Bingen • Johannes Gutenberg</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#D9A6B3] rounded-full border-4 border-[#FBF7F2]"></span>
+        <div class="decoracao rounded-2xl p-6">
+          <h3 class="text-2xl titulo mb-2" data-pt="Revolução Industrial" data-en="Industrial Revolution">Revolução Industrial</h3>
+          <p class="font-semibold text-[#8D5369] mb-3">c. 1760 – 1840 (1ª fase)</p>
+          <p class="text-[#655563]" data-pt="Período de grandes mudanças tecnológicas, científicas e na maneira de produzir e trabalhar." data-en="A period of major technological and scientific changes in how people produced goods and worked.">Período de grandes mudanças tecnológicas, científicas e na maneira de produzir e trabalhar.</p>
+          <p class="mt-3 text-sm">Ada Lovelace • Michael Faraday</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[43px] md:-left-[59px] w-5 h-5 bg-[#713B50] rounded-full border-4 border-[#FBF7F2]"></span>
+        <div class="decoracao rounded-2xl p-6">
+          <h3 class="text-2xl titulo mb-2" data-pt="Século XX" data-en="20th Century">Século XX</h3>
+          <p class="font-semibold text-[#8D5369] mb-3">1901 – 2000</p>
+          <p class="text-[#655563]" data-pt="Época marcada por descobertas científicas, transformações sociais e movimentos pela igualdade." data-en="An era marked by scientific discoveries, social changes and movements for equality.">Época marcada por descobertas científicas, transformações sociais e movimentos pela igualdade.</p>
+          <p class="mt-3 text-sm">Albert Einstein • Nelson Mandela</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="personalidades" class="py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-[#8D5369] font-semibold mb-3" data-pt="GRANDES CONTRIBUIÇÕES" data-en="GREAT CONTRIBUTIONS">GRANDES CONTRIBUIÇÕES</p>
+      <h2 class="text-4xl titulo mb-4" data-pt="Conheça as personalidades" data-en="Meet the people">Conheça as personalidades</h2>
+      <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Explore a história de oito pessoas que contribuíram para diferentes áreas do conhecimento. Clique para descobrir mais." data-en="Explore the stories of eight people who contributed to different fields of knowledge. Click to learn more.">Explore a história de oito pessoas que contribuíram para diferentes áreas do conhecimento. Clique para descobrir mais.</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-4 mb-10">
+      <input id="busca" type="text" placeholder="🔎 Pesquise por nome, área ou assunto..." class="w-full p-4 rounded-xl bg-white border border-[#E3C3CE]">
+      <select id="filtroEpoca" class="p-4 rounded-xl bg-white border border-[#E3C3CE]">
+        <option value="" data-pt="Todas as épocas" data-en="All eras">Todas as épocas</option>
+        <option value="Antiguidade">Antiguidade</option>
+        <option value="Idade Média">Idade Média</option>
+        <option value="Revolução Industrial">Revolução Industrial</option>
+        <option value="Século XX">Século XX</option>
+      </select>
+    </div>
+
+    <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <p id="mensagemVazia" class="hidden text-center text-[#713B50] mt-8" data-pt="Nenhuma personalidade encontrada." data-en="No people found.">Nenhuma personalidade encontrada.</p>
+  </div>
+</section>
+
+<section id="quiz" class="py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="text-[#8D5369] font-semibold mb-3" data-pt="DESCUBRA SEU PERFIL" data-en="DISCOVER YOUR PROFILE">DESCUBRA SEU PERFIL</p>
+      <h2 class="text-4xl titulo mb-5" data-pt="Qual grande mente combina com você?" data-en="Which great mind matches you?">Qual grande mente combina com você?</h2>
+      <p class="text-[#655563] max-w-2xl mx-auto" data-pt="Responda às perguntas e descubra com qual personalidade histórica você mais se identifica!" data-en="Answer the questions and discover which historical figure you identify with most!">Responda às perguntas e descubra com qual personalidade histórica você mais se identifica!</p>
+    </div>
+    <div class="decoracao rounded-[2rem] p-6 md:p-10 shadow-sm">
+      <div class="bg-white rounded-2xl p-6 md:p-8">
+        <div id="quizConteudo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#713B50] text-white py-10 px-6">
+  <div class="max-w-6xl mx-auto text-center">
+    <p data-pt="Descobrindo grandes mentes e suas contribuições para o mundo." data-en="Discovering great minds and their contributions to the world.">Descobrindo grandes mentes e suas contribuições para o mundo.</p>
+    <br>
+    <p>Alicia, Jennyfer, Luriany e Yasmin — 1º Ano</p>
+    <p class="mt-6 text-sm text-[#E8D9DF]">Projeto Integrador 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="hidden fixed inset-0 z-50 modal-fundo flex items-center justify-center p-5">
+  <div class="bg-[#FBF7F2] rounded-3xl max-w-2xl w-full p-8 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <div class="flex justify-between items-start gap-4 mb-6">
+      <div>
+        <p id="modalEpoca" class="text-[#8D5369] font-semibold mb-2"></p>
+        <h2 id="modalNome" class="text-3xl titulo"></h2>
+      </div>
+      <button id="fecharModal" class="text-2xl text-[#713B50]" aria-label="Fechar">✕</button>
+    </div>
+    <img id="modalFoto" class="foto" alt="">
+    <p id="modalBio" class="text-[#443541] leading-relaxed"></p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
 </body>
 </html>
